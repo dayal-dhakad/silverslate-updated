@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <header
       id="top"
-      className="relative h-screen max-h-[920px] min-h-[760px] overflow-hidden bg-ink text-white after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(90deg,rgba(11,18,48,.92)_0%,rgba(11,18,48,.55)_42%,rgba(11,18,48,0)_70%),linear-gradient(0deg,rgba(11,18,48,.9)_0%,rgba(11,18,48,0)_40%)]"
+      className="relative h-svh max-h-[920px] min-h-[520px] overflow-hidden bg-ink text-white after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(90deg,rgba(11,18,48,.92)_0%,rgba(11,18,48,.55)_42%,rgba(11,18,48,0)_70%),linear-gradient(0deg,rgba(11,18,48,.9)_0%,rgba(11,18,48,0)_40%)]"
     >
       <Image
         src={hero}
@@ -48,16 +48,16 @@ export function Hero() {
         </div>
       </nav>
 
-      <div className="wrap relative z-[2] flex h-full flex-col justify-end pb-24">
+      <div className="wrap relative z-[2] flex h-full flex-col justify-end pt-24 pb-[clamp(40px,10svh,96px)]">
         <p className="eyebrow">
           <Dots /> Little spark. Big creation.
         </p>
-        <h1 className="mt-[18px] mb-[22px] max-w-[820px] text-[clamp(52px,8.4vw,120px)] [&>span]:inline-block">
+        <h1 className="mt-[clamp(10px,2svh,18px)] mb-[clamp(12px,2.4svh,22px)] max-w-[820px] text-[clamp(40px,min(8.4vw,12svh),120px)] [&>span]:inline-block">
           <span>You</span> <span className="text-amber">dream</span> <span>it.</span>
           <br />
           <span>We</span> <span className="text-sky">design</span> <span>it.</span>
         </h1>
-        <p className="mb-8 max-w-[500px] text-[19px] opacity-85">
+        <p className="mb-[clamp(20px,3.5svh,32px)] max-w-[500px] text-[clamp(16px,2.2svh,19px)] opacity-85">
           We believe in coming up with original ideas and turning them into measurable digital work — stories that leap
           off the screen.
         </p>

@@ -32,7 +32,7 @@ export function WorkGrid({ heading }: { heading: ReactNode }) {
 
   return (
     <>
-      <div className="reveal mb-14 flex flex-wrap items-end justify-between gap-8">
+      <div className="reveal mb-[clamp(24px,4svh,56px)] flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
         {heading}
         <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
           {workFilters.map((f) => (
@@ -49,7 +49,7 @@ export function WorkGrid({ heading }: { heading: ReactNode }) {
         </div>
       </div>
 
-      <div className="grid auto-rows-[340px] grid-flow-dense gap-5 sm:auto-rows-[260px] sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid auto-rows-[340px] grid-flow-dense gap-5 sm:auto-rows-[clamp(170px,calc((100svh_-_260px)/2),260px)] sm:grid-cols-2 lg:grid-cols-4">
         {works.map((w) => (
           <WorkCard key={w.title} item={w} hidden={filter !== "all" && !w.categories.includes(filter)} />
         ))}

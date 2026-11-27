@@ -12,7 +12,7 @@ const badgeColor: Record<Accent, string> = {
 /** Section 3 — structure from Theme 1 ("What we offer" box inside a section), styled with Theme 2. */
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="pt-10 pb-20 sm:pb-[120px]">
+    <section id="services" aria-labelledby="services-title" className="pt-10 pb-14 sm:pb-20">
       <div className="wrap">
         <div className="relative isolate overflow-hidden rounded-[32px] bg-ink px-6 py-12 text-white before:absolute before:-top-[260px] before:-right-[180px] before:-z-10 before:size-[640px] before:rounded-full before:bg-[radial-gradient(circle,rgba(47,107,255,.35),transparent_70%)] sm:rounded-[48px] sm:px-14 sm:py-[72px]">
           <div className="reveal mb-14 flex flex-wrap items-end justify-between gap-8">
