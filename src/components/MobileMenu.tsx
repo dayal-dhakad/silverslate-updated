@@ -1,64 +1,152 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 
+import { navLinks } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
+import { Logo } from "./Logo";
+
+const noop = () => () => {};
+const useMounted = () => useSyncExternalStore(noop, () => true, () => false);
+
+/** Hamburger + full-screen menu for ≤1040px, where the desktop links are hidden. */
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
-  const panelId = useId();
-  const rootRef = useRef<HTMLDivElement>(null);
+  const mounted = useMounted();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const onClick = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    const toggle = toggleRef.current;
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    // focus once the panel has painted (visibility flips instantly on open, see className)
+    const raf = requestAnimationFrame(() => closeRef.current?.focus());
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      // keep Tab focus inside the open menu
+      if (e.key === "Tab" && panelRef.current) {
+        const items = panelRef.current.querySelectorAll<HTMLElement>("a, button");
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+    // close if the viewport grows back to desktop
+    const mq = matchMedia("(min-width: 1041px)");
+    const onMq = () => mq.matches && setOpen(false);
+
     document.addEventListener("keydown", onKey);
-    document.addEventListener("click", onClick);
+    mq.addEventListener("change", onMq);
     return () => {
+      cancelAnimationFrame(raf);
+      document.documentElement.style.overflow = prevOverflow;
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("click", onClick);
+      mq.removeEventListener("change", onMq);
+      toggle?.focus({ preventScroll: true });
     };
   }, [open]);
 
+  const close = () => setOpen(false);
+
   return (
-    <div ref={rootRef} className="relative lg:hidden">
+    <>
       <button
+        ref={toggleRef}
         type="button"
+        aria-label="Open menu"
         aria-expanded={open}
-        aria-controls={panelId}
-        aria-label={open ? "Close menu" : "Open menu"}
-        onClick={() => setOpen((v) => !v)}
-        className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-[10px]"
+        aria-controls="mobile-menu"
+        onClick={() => setOpen(true)}
+        className="btn-glass hidden h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full transition-[background] duration-300 tab:grid"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-          {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-        </svg>
+        <span aria-hidden="true" className="grid gap-[5px]">
+          <i className="block h-0.5 w-[18px] rounded-full bg-white" />
+          <i className="block h-0.5 w-[18px] rounded-full bg-white" />
+          <i className="ml-auto block h-0.5 w-3 rounded-full bg-gold" />
+        </span>
       </button>
-      <div
-        id={panelId}
-        hidden={!open}
-        className="absolute top-[calc(100%+12px)] right-0 w-[min(280px,calc(100vw-48px))] rounded-[28px] border-[3px] border-white/15 bg-ink p-3 shadow-[0_20px_40px_-12px_rgba(0,0,0,.5)]"
-      >
-        <ul>
-          {siteConfig.nav.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-2xl px-4 py-3 font-display text-xl font-semibold text-white hover:bg-white/10"
+
+      {mounted &&
+        createPortal(
+          <div
+            ref={panelRef}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            inert={!open}
+            data-open={open}
+            className="group/menu fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-night bg-[radial-gradient(70%_50%_at_90%_0%,rgba(108,75,255,.35),transparent_70%),radial-gradient(60%_40%_at_0%_100%,rgba(34,227,161,.16),transparent_70%)] invisible opacity-0 [transition:opacity_.4s_var(--ease-out-soft),visibility_0s_.4s] data-[open=true]:visible data-[open=true]:opacity-100 data-[open=true]:[transition:opacity_.4s_var(--ease-out-soft),visibility_0s]"
+          >
+            <div className="wrap flex w-full items-center justify-between gap-6 py-[18px]">
+              <Logo label="Silver Slate Animation home" onClick={close} />
+              <button
+                ref={closeRef}
+                type="button"
+                aria-label="Close menu"
+                onClick={close}
+                className="btn-glass grid h-11 w-11 cursor-pointer place-items-center rounded-full transition-[background] duration-300"
               >
-                {item.label}
+                <span aria-hidden="true" className="relative block h-[18px] w-[18px]">
+                  <i className="absolute top-1/2 left-0 block h-0.5 w-full -translate-y-1/2 rotate-45 rounded-full bg-white" />
+                  <i className="absolute top-1/2 left-0 block h-0.5 w-full -translate-y-1/2 -rotate-45 rounded-full bg-white" />
+                </span>
+              </button>
+            </div>
+
+            <nav aria-label="Mobile" className="wrap flex w-full flex-1 flex-col justify-center py-10">
+              <span className="eyebrow mb-6">Menu</span>
+              <ul>
+                {navLinks.map((l, i) => (
+                  <li
+                    key={l.href}
+                    style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
+                    className="translate-y-6 border-b border-line opacity-0 transition-[opacity,translate] duration-700 ease-out-soft group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100"
+                  >
+                    <a
+                      href={l.href}
+                      onClick={close}
+                      className="group/link flex items-center justify-between py-[18px] font-display text-[length:clamp(34px,8vw,56px)] leading-none font-extrabold tracking-[-.025em] transition-colors duration-200 hover:text-emerald"
+                    >
+                      {l.label}
+                      <span
+                        aria-hidden="true"
+                        className="text-[22px] text-dim transition-[translate,color] duration-300 group-hover/link:translate-x-1 group-hover/link:text-emerald"
+                      >
+                        →
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div
+              style={{ transitionDelay: open ? `${120 + navLinks.length * 60}ms` : "0ms" }}
+              className="wrap flex w-full translate-y-6 flex-wrap items-center justify-between gap-5 pb-10 opacity-0 transition-[opacity,translate] duration-700 ease-out-soft group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100"
+            >
+              <a href="#contact" onClick={close} className="btn btn-primary">
+                Start a project
               </a>
-            </li>
-          ))}
-        </ul>
-        <a href="#contact" onClick={() => setOpen(false)} className="btn btn-amber mt-2 w-full justify-center">
-          Start a project
-        </a>
-      </div>
-    </div>
+              <a href={`mailto:${siteConfig.email}`} className="text-[15px] text-dim transition-colors hover:text-white">
+                {siteConfig.email}
+              </a>
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
   );
 }

@@ -1,21 +1,17 @@
-import { siteConfig } from "@/lib/site";
+import Image from "next/image";
 
-export function Logo({ className = "" }: { className?: string }) {
+import logoWhite from "../../public/logo-white.svg";
+
+export function Logo({ label, onClick }: { label?: string; onClick?: () => void }) {
   return (
-    <a href="#top" className={`flex items-center gap-3 text-white ${className}`} aria-label={`${siteConfig.name} — back to top`}>
-      <span
-        aria-hidden="true"
-        className="grid size-11 -rotate-6 grid-cols-2 gap-[3px] rounded-xl bg-white p-1.5 [&>span]:rounded-[4px]"
-      >
-        <span className="bg-blue" />
-        <span className="bg-red" />
-        <span className="bg-amber" />
-        <span className="bg-green" />
-      </span>
-      <span>
-        <span className="block font-display text-[22px] leading-none font-bold">Silver Slate</span>
-        <span className="text-[10px] tracking-[.3em] opacity-70">ANIMATION</span>
-      </span>
+    <a href="#top" className="flex items-center" aria-label={label} onClick={onClick}>
+      <Image
+        src={logoWhite}
+        alt={label ? "" : "Silver Slate Animation Pvt. Ltd. — Imagine create entertain"}
+        priority
+        unoptimized
+        className="h-[68px] w-auto mob:h-[52px]"
+      />
     </a>
   );
 }

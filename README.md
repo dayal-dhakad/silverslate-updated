@@ -1,55 +1,38 @@
-# Silver Slate Animation — website
+# Silver Slate Animation — silverslate.in
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4.
-
-The look comes from **Theme 2** (Fredoka + DM Sans, cream/ink with blue/red/amber/green accents, thick ink borders and hard shadows).
-Sections 2–4 keep the layout of **Theme 1**, restyled with Theme 2.
-
-| # | Section | Source | Component |
-|---|---------|--------|-----------|
-| 1 | Hero + nav + marquee | Theme 2 | `Hero.tsx`, `Marquee.tsx` |
-| 2 | We are Silver Slate + values | Theme 1 | `About.tsx` |
-| 3 | What we offer | Theme 1 | `Services.tsx` |
-| 4 | Originals & work (filterable) | Theme 1 | `Work.tsx`, `WorkGrid.tsx` |
-| 5 | Loved by our clients | Theme 2 | `Testimonials.tsx` |
-| 6 | Got a story to tell? | Theme 2 | `Contact.tsx` |
-| 7 | Footer | Theme 2 | `SiteFooter.tsx` |
-
-## Getting started
+Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 port of `Theme1/index.html`, one page, statically generated.
 
 ```bash
 npm install
-cp .env.example .env.local   # set NEXT_PUBLIC_SITE_URL
-npm run dev                  # http://localhost:3000
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run assets     # regenerate favicon / app icons / social share image
 ```
 
-| Script | Purpose |
-|--------|---------|
-| `npm run build` / `npm start` | Production build / server |
-| `npm run lint` | ESLint (Next core-web-vitals + TypeScript) |
-| `npm run typecheck` | `tsc --noEmit` |
-| `node scripts/generate-assets.mjs` | Regenerates `public/og.jpg` and the PNG app icons |
+## Where to edit
 
-## Where to edit things
+| What | File |
+| --- | --- |
+| Domain, email, trailer link, social links, SEO title/description | `src/lib/site.ts` |
+| All page copy: characters, originals, **awards**, values, steps, stats, testimonials | `src/lib/content.ts` |
+| Images | `src/assets/img/` (imported in `content.ts`) |
+| Colours, fonts, breakpoints, animations | `src/app/globals.css` (`@theme`) |
 
-- **Site info, nav, socials, SEO copy:** `src/lib/site.ts`
-- **Section content (values, services, works, testimonials):** `src/lib/content.ts`
-- **Design tokens (colours, fonts, breakpoints, animations):** `src/app/globals.css` (`@theme`)
-- **Images:** `src/assets/img/` (statically imported, then resized to AVIF/WebP by `next/image`)
+- **Trailer:** set `trailerUrl` in `site.ts`. "Watch the trailer" then opens it in a new tab (it falls back to `#contact`).
+- **Social links:** fill in `social` in `site.ts`. Empty links render as `#` and are left out of the structured data.
+- **Awards / testimonials:** still placeholders from Theme1 (marked `TODO` in `content.ts`).
 
-## SEO & performance
+## SEO included
 
-- Metadata, Open Graph and Twitter cards, canonical URL, `robots.txt`, `sitemap.xml`, web manifest and icons
-- JSON-LD `Organization` + `WebSite` structured data
-- The whole page is prerendered as static HTML. Only the filter, the mobile menu and the scroll-reveal run in the browser.
-- Fonts are self-hosted via `next/font`; the hero image is preloaded with high priority; other images lazy-load with a blur placeholder
-- Scroll-reveal only hides content once JS is running (`html.js`), so crawlers and no-JS visitors see everything
-- Animations are disabled for visitors who set `prefers-reduced-motion`
-- Security headers are set in `next.config.ts`
+Metadata + canonical (`https://silverslate.in`), Open Graph/Twitter image (`src/app/opengraph-image.jpg`),
+JSON-LD (Organization, WebSite, WebPage, TVSeries "Wild Sparkles", ItemList of originals), `robots.txt`,
+`sitemap.xml` with images, web manifest, icons, a single `<h1>`, landmarks, alt text, skip link, and
+optimized responsive images via `next/image`. Scroll-reveal content is visible without JS, so crawlers always see it.
 
-## Before launch (TODO)
+Override the domain for previews with `NEXT_PUBLIC_SITE_URL`.
 
-- [ ] Replace the placeholder testimonials in `src/lib/content.ts` with real, approved quotes
-- [ ] Add real social profile URLs in `src/lib/site.ts`
-- [ ] Point "Watch showreel" at the real showreel
-- [ ] Set `NEXT_PUBLIC_SITE_URL` in the hosting environment
+## Notes on fidelity
+
+Tokens, fonts (Bricolage Grotesque + DM Sans), spacing and breakpoints (1040 / 900 / 640 px → `tab:` / `mid:` / `mob:`)
+are 1:1 with Theme1. Grid tracks use plain `1fr` (not Tailwind's `minmax(0,1fr)`) to reproduce Theme1's layout exactly.
+Effects that need pseudo-elements or keyframes live as small named classes in `globals.css`; everything else is utilities.
