@@ -60,7 +60,13 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  /*
+   * Clip sideways overflow (the tilted marquee band is wider than the
+   * screen) on html as well as body: with only body hidden, phone browsers
+   * widen the layout viewport to fit it and the whole page slides sideways.
+   * `clip`, unlike `hidden`, makes no scroll container, so sticky still works.
+   */
+  html { scroll-behavior: smooth; overflow-x: hidden; }
   body {
     font-family: var(--font-body);
     color: #fff;
@@ -69,6 +75,9 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
+  /* Phones: section top padding is tight, so anchor jumps clear the fixed nav here. */
+  @media (max-width: 640px) { html { scroll-padding-top: 64px; } }
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; }
   h1, h2, h3, h4 {
@@ -95,7 +104,8 @@
     font-weight: 700; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
     color: var(--color-gold);
   }
-  .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+  .eyebrow::before { content: ""; flex: none; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+  @media (max-width: 640px) { .eyebrow { font-size: 11px; letter-spacing: 0.18em; } }
 
   .grad-text {
     background: linear-gradient(100deg, var(--color-emerald), var(--color-cyan) 55%, var(--color-gold));
@@ -175,12 +185,16 @@
   }
   /* Tablet and phone: heading stacked above; the art's left margin is wider, so shift it to look centred */
   @media (max-width: 1040px) {
-    .char-stage { --pt: 84px; --pb: 24px; --h: min(66vw, 60svh); }
+    /* Content height here (not a full screen), so no empty band above and below */
+    .char-stage { --pt: 72px; --pb: 56px; --h: min(66vw, 60svh); }
     .char-head { min-height: 0; padding-bottom: calc(var(--h) * 0.28 + 20px); }
     .char-head h2 { font-size: clamp(32px, min(8vw, 9svh), 64px); }
     .char-img { left: 50%; translate: -55.3% 0; }
   }
-  @media (max-width: 640px) { .char-universe { border-radius: 24px; } }
+  @media (max-width: 640px) {
+    .char-stage { --pt: 48px; --pb: 40px; }
+    .char-universe { border-radius: 24px; }
+  }
 
   /* Originals cards */
   .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 10, 34, 0.92), transparent 55%); transition: opacity 0.4s; }
@@ -212,6 +226,11 @@
     position: absolute; top: 22px; left: 26px; z-index: 3;
     font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1;
     color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+  }
+  /* On a picture the number sits on a small frosted pill, so it never fights the art */
+  .vcard-photo .vcard-num {
+    top: 14px; left: 16px; padding: 6px 10px 4px; border-radius: 14px;
+    background: rgba(10, 8, 40, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   }
   .vcard-art {
     position: absolute; top: 19%; left: 50%; translate: -50% 0; width: min(52%, 210px); height: auto; overflow: visible;
@@ -282,6 +301,13 @@
     .vcard-title { display: none; }
     .vcard-art { top: 18px; left: calc(100% - 24px); translate: -100% 0; width: min(48%, 170px); rotate: -6deg; }
     .vcard-bg { object-position: 55% 30%; }
+  }
+  /* Phones: a compact panel (three lines of text) so most of the picture shows */
+  @media (max-width: 640px) {
+    .vcard-num { font-size: 36px; }
+    .vcard-photo .vcard-body { left: 12px; right: 12px; bottom: 12px; padding: 12px 14px; gap: 10px; }
+    .vcard-photo .vcard-body p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .vcard-photo .vcard-wa { width: 38px; height: 38px; }
   }
 
   /* Awards */
@@ -367,17 +393,21 @@
   padding-top: clamp(88px, 12svh, 120px);
   padding-bottom: clamp(24px, 5svh, 64px);
 }
-@media (max-width: 1040px) { .screen { padding-top: 84px; } }
+@media (max-width: 1040px) { .screen { height: auto; padding-top: 84px; } }
 @media (max-width: 640px) { .screen { padding-bottom: 16px; } }
 
 @media (max-width: 1040px) {
   .rail {
     flex-wrap: nowrap; justify-content: flex-start;
     display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    /* Sideways only: room above and below for the cards' tap/hover lift, and no
+       vertical scrolling inside the rail when a card moves past its edge. */
+    overflow-y: hidden; padding-block: 12px;
     scroll-snap-type: x mandatory; scrollbar-width: none;
     margin-inline: -28px; padding-inline: 28px; scroll-padding-inline: 28px;
   }
   .rail::-webkit-scrollbar { display: none; }
+  .vrail { padding-block: 0; } /* its cards never lift */
   .rail > * { flex: 0 0 min(78%, 420px); scroll-snap-align: start; }
 }
 @media (max-width: 640px) {

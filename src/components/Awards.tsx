@@ -17,14 +17,14 @@ function Trophy() {
 
 export function Awards() {
   return (
-    <section id="awards" aria-labelledby="awards-heading" className="awards-bg overflow-hidden pt-[clamp(88px,11svh,104px)] pb-[clamp(28px,5svh,48px)]">
+    <section id="awards" aria-labelledby="awards-heading" className="awards-bg overflow-hidden pt-[clamp(88px,11svh,104px)] pb-[clamp(28px,5svh,48px)] mob:pt-14">
       <div className="wrap">
         <div className="reveal mb-[clamp(16px,3svh,28px)] flex flex-col items-center justify-center gap-[clamp(6px,1.2svh,12px)] text-center">
           <span className="eyebrow">Awards &amp; recognition</span>
           <h2 id="awards-heading" className="mx-auto text-[length:clamp(30px,min(4.4vw,6.5svh),56px)]">
             Celebrated on <span className="text-gold">the big stage.</span>
           </h2>
-          <p className="max-w-[620px] text-[length:clamp(14px,1.8svh,16px)] text-dim mob:line-clamp-3">{awardsIntro}</p>
+          <p className="max-w-[620px] text-[length:clamp(14px,1.8svh,16px)] text-dim">{awardsIntro}</p>
         </div>
 
         <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-8 tab:grid-cols-[minmax(0,1fr)]">

@@ -9,7 +9,7 @@ export function Characters() {
       aria-labelledby="chars-heading"
       className="overflow-hidden py-0 bg-[linear-gradient(180deg,var(--color-night),#1A0F3D_40%,#2A0F3A_100%)]"
     >
-      <div className="char-stage wrap flex h-svh flex-col justify-center">
+      <div className="char-stage wrap flex h-svh flex-col justify-center tab:h-auto">
         <div className="char-head reveal shrink-0">
           <span className="eyebrow">Character universe</span>
           <h2 id="chars-heading">

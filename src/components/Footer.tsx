@@ -34,8 +34,8 @@ export function Footer() {
         <div className="clap-stick clap-base" />
       </div>
       <div className="wrap">
-        <div className="mb-14 grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 tab:grid-cols-[repeat(2,1fr)] mob:grid-cols-[1fr]">
-          <div>
+        <div className="mb-14 grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 tab:grid-cols-[repeat(2,1fr)] mob:mb-10 mob:grid-cols-[repeat(3,auto)] mob:justify-between mob:gap-x-4 mob:gap-y-8">
+          <div className="mob:col-span-full">
             <Logo />
             <p className="mt-[18px] max-w-[320px] text-[15px]">
               {siteConfig.legalName} — an original-IP animation studio for stories, characters and digital experiences.

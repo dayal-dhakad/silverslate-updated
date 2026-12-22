@@ -17,6 +17,7 @@ import workCity from "@/assets/img/work-city.webp";
 import workJungle from "@/assets/img/work-jungle.webp";
 import workSpace from "@/assets/img/work-space.webp";
 import wsLegacy from "@/assets/img/ws-legacy.webp";
+import wsLegacyPortrait from "@/assets/img/ws-legacy-portrait.webp";
 import vAds from "@/assets/img/v-ads.webp";
 import vAi from "@/assets/img/v-ai.webp";
 import vDesign from "@/assets/img/v-design.webp";
@@ -131,6 +132,8 @@ export interface WorkItem {
   image: StaticImageData;
   alt: string;
   objectPosition?: string;
+  /** Portrait cut shown instead on tablets and phones, where the card is taller than wide. */
+  imagePortrait?: StaticImageData;
   /** Show a play button that opens the Wild Sparkles trailer. */
   trailer?: boolean;
 }
@@ -172,6 +175,7 @@ export const works: WorkItem[] = [
     size: "poster",
     categories: ["ip", "series"],
     image: wsLegacy,
+    imagePortrait: wsLegacyPortrait,
     alt: "Wild Sparkles heroine in jungle ruins",
     objectPosition: "center top",
     trailer: true,

@@ -20,7 +20,7 @@ export function Hero() {
       <Sparkles density={7000} />
 
       <div className="wrap flex h-full flex-col justify-center pt-20 mob:pt-0">
-        <span className="eyebrow">Original IP Animation Studio · India</span>
+        <span className="eyebrow">Original IP Animation Studio&nbsp;·&nbsp;India</span>
         <h1 className="mt-[clamp(12px,2.2svh,22px)] mb-[clamp(14px,2.6svh,26px)] max-w-[900px] text-[length:clamp(34px,min(8.6vw,10.5svh),128px)]">
           <span className="line"><span>Original worlds.</span></span>
           <span className="line"><span className="grad-text">Unforgettable</span></span>

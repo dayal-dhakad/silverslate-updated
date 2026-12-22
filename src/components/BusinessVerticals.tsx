@@ -157,7 +157,7 @@ export function BusinessVerticals() {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
       }}
     >
-      <div className="wrap screen h-auto! max-h-[calc(100svh-48px)] pt-[clamp(52px,7svh,68px)]! tab:pt-12!">
+      <div className="wrap screen h-auto! max-h-[calc(100svh-48px)] pt-[clamp(52px,7svh,68px)]! tab:pt-12! tab:max-h-none mob:pt-10! mob:pb-10!">
         <div className="reveal mb-[clamp(16px,4svh,44px)] shrink-0 text-center">
           <h2
             id="verticals-heading"
@@ -170,7 +170,7 @@ export function BusinessVerticals() {
           </p>
         </div>
         <div
-          className="vrail rail reveal flex h-[clamp(420px,58svh,560px)] min-h-0"
+          className="vrail rail reveal flex h-[clamp(420px,58svh,560px)] min-h-0 mob:h-[clamp(460px,70svh,540px)]"
           {...hover}
         >
           {verticals.map((v, i) => {

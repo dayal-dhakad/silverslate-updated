@@ -38,7 +38,7 @@ export function Originals() {
 
   return (
     <section id="originals" aria-labelledby="originals-heading" className="bg-night py-0">
-      <div className="wrap pt-[clamp(88px,12svh,120px)] pb-20 mob:pb-12">
+      <div className="wrap pt-[clamp(88px,12svh,120px)] pb-20 mob:pt-14 mob:pb-10">
         <div className="reveal mb-[clamp(16px,4svh,56px)] flex flex-wrap items-end justify-between gap-[clamp(12px,3svh,32px)]">
           <div>
             <span className="eyebrow">Originals &amp; work</span>
@@ -64,7 +64,7 @@ export function Originals() {
           </div>
         </div>
 
-        <div className="rail grid auto-rows-[clamp(170px,14vw,200px)] grid-flow-dense grid-cols-[1fr_1fr_1.25fr_1fr] gap-5 tab:h-[450px] mob:h-[390px]">
+        <div className="rail grid auto-rows-[clamp(170px,14vw,200px)] grid-flow-dense grid-cols-[1fr_1fr_1.25fr_1fr] gap-5 tab:h-[474px] mob:h-[414px]">
           {works.map((w) => {
             const big = w.size === "big";
             return (
@@ -73,16 +73,21 @@ export function Originals() {
                 hidden={!(filter === "all" || w.categories.includes(filter))}
                 className={`card reveal group relative overflow-hidden rounded-[26px] bg-night-2 ${sizeClass[w.size]}`}
               >
-                {w.size === "poster" && (
-                  /* Phone and tablet cards are narrow: show the whole picture on a blurred copy of itself */
-                  <Image src={w.image} alt="" aria-hidden sizes="64px" className="absolute inset-0 hidden h-full w-full scale-125 object-cover blur-2xl tab:block" />
+                {w.imagePortrait && (
+                  /* Tablet and phone cards are taller than wide: a portrait cut keeps the whole title and hero */
+                  <Image
+                    src={w.imagePortrait}
+                    alt={w.alt}
+                    sizes="(max-width: 640px) 82vw, 420px"
+                    className="relative hidden h-full w-full object-cover object-top transition-[scale] duration-[900ms] ease-out-soft group-hover:scale-[1.07] tab:block"
+                  />
                 )}
                 <Image
                   src={w.image}
                   alt={w.alt}
                   sizes={imageSizes(w)}
                   style={w.objectPosition ? { objectPosition: w.objectPosition } : undefined}
-                  className={`relative h-full w-full object-cover transition-[scale] duration-[900ms] ease-out-soft group-hover:scale-[1.07] ${w.size === "poster" ? "tab:h-auto tab:[mask-image:linear-gradient(#000_80%,transparent)]" : ""}`}
+                  className={`relative h-full w-full object-cover transition-[scale] duration-[900ms] ease-out-soft group-hover:scale-[1.07] ${w.imagePortrait ? "tab:hidden" : ""}`}
                 />
                 <div className="absolute right-[clamp(14px,2svh,22px)] bottom-[clamp(12px,2svh,20px)] left-[clamp(14px,2svh,22px)] z-[2] flex items-end justify-between gap-3">
                   <div>

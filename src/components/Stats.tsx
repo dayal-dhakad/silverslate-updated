@@ -2,7 +2,7 @@ import { stats, testimonials, testimonialsIntro } from "@/lib/content";
 
 export function Stats() {
   return (
-    <div className="bg-ivory py-[clamp(40px,8svh,96px)] text-ink">
+    <div className="bg-ivory py-[clamp(40px,8svh,96px)] text-ink tab:py-14 mob:py-10">
       <div className="wrap">
         <dl className="reveal grid grid-cols-[repeat(4,1fr)] border-t border-[rgba(20,16,46,.12)] tab:grid-cols-[repeat(2,1fr)]">
           {stats.map((s) => (

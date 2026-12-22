@@ -18,17 +18,17 @@ export function Spotlight() {
     >
       <Sparkles density={9000} />
       <div className="wrap">
-        <div className="grid h-svh grid-cols-[.95fr_1.05fr] content-center items-center gap-[clamp(32px,6vw,72px)] pt-[clamp(88px,12svh,120px)] pb-[clamp(24px,5svh,64px)] tab:grid-cols-[1fr] tab:gap-[clamp(16px,3svh,40px)] tab:pt-[84px]">
+        <div className="grid h-svh grid-cols-[.95fr_1.05fr] content-center items-center gap-[clamp(32px,6vw,72px)] pt-[clamp(88px,12svh,120px)] pb-[clamp(24px,5svh,64px)] tab:h-auto tab:grid-cols-[1fr] tab:gap-8 tab:pt-[104px] tab:pb-14 mob:pt-20 mob:pb-10">
           <div className="reveal">
             <span className="eyebrow text-emerald">Our flagship original</span>
             <h2 id="ws-heading" className="grad-text mt-[clamp(10px,2svh,20px)] mb-2 text-[length:clamp(36px,min(10vw,13svh),150px)] leading-[.88]">
               Wild Sparkles
             </h2>
             <p className="mb-[clamp(12px,2.6svh,26px)] font-display text-[length:clamp(18px,min(2.6vw,3.6svh),34px)] font-bold text-gold">The Lost Legacy</p>
-            <p className="mb-[clamp(14px,2.8svh,28px)] max-w-[520px] text-[length:clamp(14px,2svh,17px)] text-white/75 tab:line-clamp-4 mob:line-clamp-3">{ws.logline}</p>
-            <ul className="mb-[clamp(16px,3.6svh,36px)] flex flex-wrap gap-2 tab:hidden">
+            <p className="mb-[clamp(14px,2.8svh,28px)] max-w-[520px] text-[length:clamp(14px,2svh,17px)] text-white/75">{ws.logline}</p>
+            <ul className="mb-[clamp(16px,3.6svh,36px)] flex flex-wrap gap-2 mob:gap-1.5">
               {ws.chips.map((c) => (
-                <li key={c} className="rounded-full border border-emerald/40 bg-emerald/8 px-[14px] py-2 text-[13px] font-bold text-emerald">
+                <li key={c} className="rounded-full border border-emerald/40 bg-emerald/8 px-[14px] py-2 text-[13px] font-bold text-emerald mob:px-3 mob:py-1.5 mob:text-[12px]">
                   {c}
                 </li>
               ))}
@@ -63,7 +63,7 @@ export function Spotlight() {
               src={images.wsTitle}
               alt="Wild Sparkles key art: two heroines in action poses as green and gold sparkle dust bursts around them in ancient ruins"
               sizes="(max-width: 1040px) 100vw, 640px"
-              className="aspect-[16/10] max-h-[62svh] w-full rounded-[28px] tab:max-h-[24svh] mob:max-h-[20svh] object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]"
+              className="aspect-[16/10] max-h-[62svh] w-full rounded-[28px] tab:max-h-none object-cover shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]"
             />
             <span className="absolute -top-[22px] right-7 rotate-[4deg] rounded-full bg-gold px-[18px] py-2.5 font-display text-[15px] font-extrabold text-ink shadow-[0_12px_30px_-10px_rgba(255,201,77,.7)] [transform:translateZ(40px)]">
               Season 1
@@ -71,15 +71,15 @@ export function Spotlight() {
           </div>
         </div>
 
-        <div className="grid h-svh grid-cols-[1fr_1.4fr] content-center items-center gap-[clamp(28px,5vw,56px)] pt-[clamp(88px,12svh,120px)] pb-[clamp(24px,5svh,64px)] tab:grid-cols-[1fr] tab:gap-[clamp(16px,3svh,32px)] tab:pt-[84px] mob:pb-4">
-          <figure className="crew-img reveal group relative aspect-[4/5] h-[min(72svh,640px)] max-w-full justify-self-center overflow-hidden rounded-[28px] tab:aspect-auto tab:h-[30svh] tab:w-full tab:max-w-[640px] mob:h-[20svh]">
+        <div className="grid h-svh grid-cols-[1fr_1.4fr] content-center items-center gap-[clamp(28px,5vw,56px)] pt-[clamp(88px,12svh,120px)] pb-[clamp(24px,5svh,64px)] tab:h-auto tab:grid-cols-[1fr] tab:gap-6 tab:pt-6 tab:pb-14 mob:pb-10">
+          <figure className="crew-img reveal group relative aspect-[4/5] h-[min(72svh,640px)] max-w-full justify-self-center overflow-hidden rounded-[28px] tab:aspect-[16/10] tab:h-auto tab:w-full tab:max-w-[640px]">
             <SquadVideo />
             <figcaption className="absolute bottom-5 left-6 z-[2] font-bold">The Sparkle Squad</figcaption>
           </figure>
           <div className="reveal">
             <span className="eyebrow text-emerald">Meet the crew</span>
             <h3 className="mt-[clamp(10px,2svh,16px)] mb-[clamp(10px,2.2svh,18px)] text-[length:clamp(26px,min(4vw,6.5svh),54px)]">{ws.crewHeading}</h3>
-            <p className="mb-[clamp(12px,2.6svh,22px)] text-[length:clamp(14px,2svh,16px)] text-white/72 mob:line-clamp-2">{ws.crewCopy}</p>
+            <p className="mb-[clamp(12px,2.6svh,22px)] text-[length:clamp(14px,2svh,16px)] text-white/72">{ws.crewCopy}</p>
             <ul className="mb-[clamp(12px,3svh,24px)] flex flex-wrap gap-2" aria-label="The heroes">
               {ws.heroes.map((h) => (
                 <li
@@ -102,7 +102,7 @@ export function Spotlight() {
           </div>
         </div>
 
-        <div id="ws-journey" className="pt-[clamp(16px,3svh,32px)] pb-[clamp(48px,8svh,80px)]">
+        <div id="ws-journey" className="pt-[clamp(16px,3svh,32px)] pb-[clamp(48px,8svh,80px)] mob:pt-2 mob:pb-10">
           <div className="reveal mb-[clamp(16px,4svh,32px)] flex flex-wrap items-end justify-between gap-6">
             <div>
               <span className="eyebrow text-emerald">The journey</span>
