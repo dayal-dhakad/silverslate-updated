@@ -7,7 +7,7 @@ export const siteConfig = {
   /** As on the logo, certificates and LinkedIn page. */
   legalName: "Silver Slate Animation Pvt. Ltd.",
   url: rawUrl.replace(/\/+$/, ""),
-  email: "hello@silverslate.in",
+  email: "studio@silverslate.in",
   /**
    * Contact form email, from https://dashboard.emailjs.com (all three are safe to publish).
    * The template can use {{name}}, {{phone}}, {{email}} and {{message}}.
