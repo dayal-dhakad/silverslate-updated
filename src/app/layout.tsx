@@ -30,22 +30,39 @@ export const metadata: Metadata = {
   creator: siteConfig.legalName,
   publisher: siteConfig.legalName,
   category: "entertainment",
-  /* Animated logo emblem (reel spins). Firefox animates it; other browsers show the first frame. */
-  icons: { icon: [{ url: "/favicon.gif?v=2", type: "image/gif", sizes: "32x32" }] },
+  /*
+   * app/favicon.ico is added by Next.js. The PNGs are what search engines
+   * use (Google wants a multiple of 48px); the animated GIF (reel spins) is for Firefox tabs.
+   */
+  icons: {
+    icon: [
+      { url: "/favicon.gif?v=2", type: "image/gif", sizes: "32x32" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    /* Listed here because an explicit `icons` stops Next.js linking app/apple-icon.png itself. */
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+  },
   alternates: { canonical: "/" },
   formatDetection: { telephone: false, address: false, email: false },
+  appleWebApp: { title: siteConfig.shortName, statusBarStyle: "black-translucent" },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
     url: "/",
     siteName: siteConfig.name,
-    title: siteConfig.title,
+    title: siteConfig.shareTitle,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.title,
+    title: siteConfig.shareTitle,
     description: siteConfig.description,
+  },
+  /* Search Console / Bing Webmaster ownership tokens, set as environment variables on Vercel. */
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
   },
   robots: {
     index: true,

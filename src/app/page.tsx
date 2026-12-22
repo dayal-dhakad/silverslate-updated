@@ -12,13 +12,22 @@ import { SiteEffects } from "@/components/SiteEffects";
 import { Spotlight } from "@/components/Spotlight";
 import { Stats, Testimonials } from "@/components/Stats";
 import { Pipeline, Studio } from "@/components/Studio";
-import { awards, images, steps, wildSparkles, works } from "@/lib/content";
+import { awards, images, steps, verticals, wildSparkles, works } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 
 function JsonLd() {
   const url = siteConfig.url;
   const sameAs = siteConfig.social.map((s) => s.href).filter(Boolean);
   const orgId = `${url}/#organization`;
+  const { phones } = siteConfig.contact;
+  const postalAddress = (o: (typeof siteConfig.offices)[number]) => ({
+    "@type": "PostalAddress",
+    streetAddress: o.streetAddress,
+    addressLocality: o.addressLocality,
+    addressRegion: o.addressRegion,
+    postalCode: o.postalCode,
+    addressCountry: o.addressCountry,
+  });
 
   const data = {
     "@context": "https://schema.org",
@@ -30,12 +39,32 @@ function JsonLd() {
         legalName: siteConfig.legalName,
         alternateName: siteConfig.shortName,
         url,
-        logo: `${url}/icon-512.png`,
+        logo: { "@type": "ImageObject", "@id": `${url}/#logo`, url: `${url}/icon-512.png`, width: 512, height: 512, caption: siteConfig.name },
+        image: { "@id": `${url}/#logo` },
         email: siteConfig.email,
+        telephone: phones[0],
         slogan: "Little spark, big creation.",
         description: siteConfig.description,
-        address: { "@type": "PostalAddress", addressCountry: "IN" },
-        knowsAbout: steps.flatMap((s) => s.tags),
+        address: postalAddress(siteConfig.offices[0]),
+        location: siteConfig.offices.map((o) => ({
+          "@type": "Place",
+          name: `${siteConfig.name} — ${o.name}`,
+          address: postalAddress(o),
+        })),
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: phones[0],
+          email: siteConfig.contact.emails[0],
+          areaServed: "Worldwide",
+          availableLanguage: ["English", "Hindi"],
+        },
+        areaServed: "Worldwide",
+        knowsAbout: [...new Set([...steps.flatMap((s) => s.tags), ...verticals.flatMap((v) => v.tags)])],
+        makesOffer: verticals.map((v) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: v.name, description: v.text, provider: { "@id": orgId } },
+        })),
         award: awards.map((a) => `${a.title} (${a.year})`),
         ...(sameAs.length ? { sameAs } : {}),
       },
@@ -73,8 +102,13 @@ function JsonLd() {
           name: "Wild Sparkles — trailer",
           description: wildSparkles.logline,
           url: siteConfig.trailerUrl,
+          contentUrl: siteConfig.trailerUrl,
           embedUrl: `https://www.youtube.com/embed/${siteConfig.trailerId}`,
           thumbnailUrl: `https://i.ytimg.com/vi/${siteConfig.trailerId}/hqdefault.jpg`,
+          /* From the YouTube video page. */
+          uploadDate: "2023-09-05T02:06:41-07:00",
+          duration: "PT2M15S",
+          publisher: { "@id": orgId },
         },
         numberOfSeasons: 1,
         inLanguage: "en",

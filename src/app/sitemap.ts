@@ -10,7 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${siteConfig.url}/`,
-      lastModified: new Date(),
+      /* Bump when the page content changes: a fixed date stops every rebuild from claiming fresh content. */
+      lastModified: new Date("2026-12-23"),
       changeFrequency: "monthly",
       priority: 1,
       images: [images.wsTitle, images.wsLegacy, images.characterUniverse, images.krishna, images.forest].map((i) => abs(i.src)),

@@ -4,7 +4,8 @@ const rawUrl =
 export const siteConfig = {
   name: "Silver Slate Animation",
   shortName: "Silver Slate",
-  legalName: "Silver Slate Pvt Ltd",
+  /** As on the logo, certificates and LinkedIn page. */
+  legalName: "Silver Slate Animation Pvt. Ltd.",
   url: rawUrl.replace(/\/+$/, ""),
   email: "hello@silverslate.in",
   /**
@@ -34,21 +35,47 @@ export const siteConfig = {
     phones: ["+91 93982 20645"],
     emails: ["studio@silverslate.in"],
   },
+  /** The same two offices, structured for search engines (schema.org PostalAddress). */
+  offices: [
+    {
+      name: "Head office",
+      streetAddress: "Lt. Bhagirath Prasad, In Front Of Bata, New Market",
+      addressLocality: "Patna",
+      addressRegion: "Bihar",
+      postalCode: "800001",
+      addressCountry: "IN",
+    },
+    {
+      name: "Work station",
+      streetAddress: "Vitthal Rao Nagar, Hitech City",
+      addressLocality: "Hyderabad",
+      addressRegion: "Telangana",
+      postalCode: "500081",
+      addressCountry: "IN",
+    },
+  ],
   locale: "en_IN",
-  title: "Silver Slate Animation — Original Worlds, Unforgettable Characters",
+  /** Search-result title (keep it under ~60 characters). */
+  title: "Silver Slate Animation | Original IP Animation Studio in India",
+  /** Title for link previews on social apps. */
+  shareTitle: "Silver Slate Animation — Original Worlds, Unforgettable Characters",
+  /** Search-result snippet (keep it under ~160 characters). */
   description:
-    "Silver Slate Animation is an Indian original-IP animation studio creating 2D/3D series, characters and brand films. Home of Wild Sparkles — The Lost Legacy.",
+    "Original-IP animation studio in Patna and Hyderabad, India: 2D/3D animated series, characters, brand films and AR/VR. Home of Wild Sparkles — The Lost Legacy.",
   keywords: [
     "Silver Slate Animation",
     "animation studio India",
+    "animation studio Patna",
+    "animation studio Hyderabad",
     "original IP animation",
     "Wild Sparkles",
     "Wild Sparkles The Lost Legacy",
     "2D/3D animated series",
-    "2D animation",
+    "3D animation studio",
     "kids animated series India",
     "character design",
     "brand film production",
+    "AI animation",
     "AR VR animation",
   ],
   themeColor: "#0B0A22",
