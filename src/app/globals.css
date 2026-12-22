@@ -186,44 +186,102 @@
   .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 10, 34, 0.92), transparent 55%); transition: opacity 0.4s; }
 
   /*
-   * Our Merchandise: hovering a card widens it, drops a dark gradient from
-   * the top and swings the text in. Without hover (touch) the text always shows.
+   * Business Verticals: a carousel of three cards at a time on desktop (the
+   * others fold away to zero width either side). Hovering a card widens it,
+   * drops a dark gradient from the top and swings the details in. Tablets and
+   * phones swipe the whole row, and every card shows its details.
    */
   .vcard {
-    position: relative; isolation: isolate; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 26px;
+    position: relative; isolation: isolate; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 26px; color: #fff;
     background:
       radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 2px) 0 0 / 12px 12px,
-      repeating-conic-gradient(from 0deg at 50% 55%, rgba(255, 255, 255, 0.1) 0 8deg, transparent 8deg 20deg),
-      var(--vc);
-    transition: flex-grow 0.5s ease;
+      repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, 0.08) 0 8deg, transparent 8deg 20deg),
+      linear-gradient(170deg, var(--vf), var(--vt));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    transition: flex-grow 0.5s ease, margin 0.6s ease, opacity 0.45s ease, visibility 0.6s;
   }
   .vcard:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  .vcard-title, .vcard-img { position: absolute; left: 50%; transition: left 0.5s ease, scale 0.5s ease; }
-  .vcard-title {
-    top: 6%; z-index: 1; translate: -50% 0; rotate: -7deg; white-space: nowrap;
-    font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 8svh, 72px); line-height: 1.1; text-transform: uppercase;
-    color: #fff; -webkit-text-stroke: 12px var(--vo); paint-order: stroke fill; filter: drop-shadow(4px 5px 0 rgba(20, 16, 46, 0.35));
+  .vcard-photo { background: var(--vt); }
+  .vcard-bg { object-fit: cover; object-position: 62% 25%; transition: object-position 0.6s ease, scale 0.6s ease; }
+  .vcard-photo::before {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(11, 10, 34, 0.55), transparent 25%, transparent 60%, rgba(11, 10, 34, 0.75));
   }
-  .vcard-img { bottom: 4%; height: 70%; max-height: 400px; width: auto; max-width: none; aspect-ratio: 1; translate: -50% 0; filter: drop-shadow(0 18px 18px rgba(20, 16, 46, 0.35)); }
+
+  .vcard-num {
+    position: absolute; top: 22px; left: 26px; z-index: 3;
+    font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+  }
+  .vcard-art {
+    position: absolute; top: 19%; left: 50%; translate: -50% 0; width: min(52%, 210px); height: auto; overflow: visible;
+    fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+    filter: drop-shadow(0 12px 16px rgba(10, 8, 40, 0.3));
+    transition: left 0.5s ease, top 0.5s ease, width 0.5s ease, translate 0.5s ease, rotate 0.5s ease;
+  }
+  .vcard-art .fill { fill: rgba(255, 255, 255, 0.18); }
+  .vcard-art .solid { fill: #fff; }
+  .vcard-title {
+    position: absolute; left: 26px; right: 26px; bottom: 28px; z-index: 3;
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 4svh, 36px); line-height: 1.05; text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(10, 8, 40, 0.45);
+    transition: opacity 0.3s ease, translate 0.4s ease;
+  }
+  /* Text on the left, the WhatsApp icon at the right edge, both on the bottom line */
+  .vcard-text { flex: 1 1 auto; min-width: 0; max-width: 380px; }
+  .vcard-wa {
+    flex: none; margin-left: auto;
+    display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%;
+    background: #25d366; color: #fff; box-shadow: 0 8px 22px -6px rgba(37, 211, 102, 0.7);
+  }
+  /* The whole card is the link, so the icon pops in as the card opens */
+  .vcard:is(:hover, :focus-visible) .vcard-wa { animation: wa-pop 0.5s 0.55s ease backwards; }
+  @keyframes wa-pop { 0% { scale: 0.6; } 60% { scale: 1.15; } 100% { scale: 1; } }
+  .vcard-tag { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); }
   .vcard::after {
     content: ""; position: absolute; inset: 0; z-index: 2;
-    background: linear-gradient(180deg, rgba(5, 10, 45, 0) 25%, rgba(5, 10, 45, 0.92) 100%);
+    background: linear-gradient(180deg, rgba(5, 10, 45, 0) 30%, rgba(5, 10, 45, 0.92) 100%);
     opacity: 0; transform: translateY(-100px); transition: all 0.5s ease;
   }
-  .vcard-body {
-    position: absolute; left: 26px; bottom: 24px; z-index: 3; width: 260px; max-width: calc(100% - 52px);
-    opacity: 0; transform: perspective(540px) translateY(-100px); transition: all 0.5s ease;
+  /*
+   * Picture cards keep their picture in view when open: only a light shade at
+   * the foot, and the details sit in a frosted-glass panel instead.
+   */
+  .vcard-photo::after { background: linear-gradient(180deg, rgba(5, 10, 45, 0) 70%, rgba(5, 10, 45, 0.3) 100%); }
+  .vcard-photo .vcard-body {
+    left: 16px; right: 16px; bottom: 16px; padding: 14px 16px; border-radius: 16px;
+    background: rgba(10, 12, 48, 0.3); border: 1px solid rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    text-shadow: 0 1px 6px rgba(5, 8, 35, 0.8);
   }
+  .vcard-photo .vcard-tag { padding: 2px 8px; font-size: 11px; }
+  .vcard-photo .vcard-wa { width: 40px; height: 40px; }
+  .vcard-body {
+    position: absolute; left: 26px; right: 26px; bottom: 24px; z-index: 3;
+    display: flex; align-items: flex-end; gap: 16px;
+    opacity: 0; transform: perspective(540px) translateY(-100px); pointer-events: none; transition: all 0.5s ease;
+  }
+
+  @media (min-width: 1041px) {
+    .vrail { margin-inline: -8px; }
+    .vcard { margin-inline: 8px; }
+    .vcard.off { flex-grow: 0; margin-inline: 0; opacity: 0; visibility: hidden; }
+  }
+  /* Open card: the details in, the name out and the art up to the right */
   @media (hover: hover) and (min-width: 1041px) {
-    .vcard:is(:hover, :focus-visible) { flex-grow: 2; }
-    .vcard:is(:hover, :focus-visible)::after,
-    .vcard:is(:hover, :focus-visible) .vcard-body { opacity: 1; transform: none; transition-delay: 0.25s; }
-    .vcard:is(:hover, :focus-visible) .vcard-title { left: 32%; }
-    .vcard:is(:hover, :focus-visible) .vcard-img { left: 74%; scale: 1.05; }
+    .vcard:not(.off):is(:hover, :focus-visible) {
+      flex-grow: 1.9;
+      &::after, & .vcard-body { opacity: 1; transform: none; transition-delay: 0.25s; }
+      & .vcard-title { opacity: 0; translate: 0 12px; }
+      & .vcard-art { top: 20px; left: calc(100% - 26px); translate: -100% 0; width: 150px; rotate: -6deg; }
+      & .vcard-bg { object-position: 55% 30%; scale: 1.04; }
+    }
   }
   @media (hover: none), (max-width: 1040px) {
     .vcard::after, .vcard-body { opacity: 1; transform: none; }
-    .vcard-img { bottom: 24%; height: 56%; }
+    .vcard-title { display: none; }
+    .vcard-art { top: 18px; left: calc(100% - 24px); translate: -100% 0; width: min(48%, 170px); rotate: -6deg; }
+    .vcard-bg { object-position: 55% 30%; }
   }
 
   /* Awards */
@@ -314,6 +372,7 @@
 
 @media (max-width: 1040px) {
   .rail {
+    flex-wrap: nowrap; justify-content: flex-start;
     display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scrollbar-width: none;
     margin-inline: -28px; padding-inline: 28px; scroll-padding-inline: 28px;

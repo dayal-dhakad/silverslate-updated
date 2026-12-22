@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 
 import awardsPoster from "@/assets/img/awards-poster.webp";
-import cert2023WomanLeader from "@/assets/img/cert-2023-woman-leader.webp";
+import cert2026IitPatna from "@/assets/img/cert-2026-iit-patna.webp";
 import cert2024Msme from "@/assets/img/cert-2024-msme-nomination.webp";
 import cert2026Lk from "@/assets/img/cert-2026-lk-film-festival.webp";
 import cBeanie from "@/assets/img/c-beanie.png";
@@ -12,14 +12,18 @@ import characterUniverseImg from "@/assets/img/characters.webp";
 import forest from "@/assets/img/forest.webp";
 import hero from "@/assets/img/hero.webp";
 import krishna from "@/assets/img/krishna.webp";
-import merchHoodie from "@/assets/img/merch-hoodie.webp";
-import merchMug from "@/assets/img/merch-mug.webp";
-import merchTshirt from "@/assets/img/merch-tshirt.webp";
 import studio from "@/assets/img/studio-imagination.webp";
 import workCity from "@/assets/img/work-city.webp";
 import workJungle from "@/assets/img/work-jungle.webp";
 import workSpace from "@/assets/img/work-space.webp";
 import wsLegacy from "@/assets/img/ws-legacy.webp";
+import vAds from "@/assets/img/v-ads.webp";
+import vAi from "@/assets/img/v-ai.webp";
+import vDesign from "@/assets/img/v-design.webp";
+import vFilm from "@/assets/img/v-film.webp";
+import vKids from "@/assets/img/v-kids.webp";
+import vXr from "@/assets/img/v-xr.webp";
+import wsMerch from "@/assets/img/ws-merch-collection.webp";
 import wsTitle from "@/assets/img/ws-title.webp";
 
 export const images = {
@@ -216,47 +220,103 @@ export const works: WorkItem[] = [
   },
 ];
 
-/* ---------- Our Merchandise (merchandise) ---------- */
+/* ---------- Business Verticals ---------- */
 
-export interface Product {
-  /** Big lettering on the card. */
-  label: string;
+export type VerticalIcon =
+  | "film"
+  | "kids"
+  | "ai"
+  | "ads"
+  | "design"
+  | "ip"
+  | "xr";
+
+export interface Vertical {
   name: string;
+  tags: string[];
   text: string;
-  image: StaticImageData;
-  alt: string;
-  /** Card colour and the outline around the big lettering. */
-  color: string;
-  outline: string;
+  icon: VerticalIcon;
+  /** Card gradient, top to bottom. */
+  from: string;
+  to: string;
+  /** Full-bleed photo in place of the drawn art. */
+  image?: StaticImageData;
+  alt?: string;
 }
 
-export const products: Product[] = [
+export const verticalsIntro =
+  "One creative ecosystem — concept to creation, production to distribution.";
+
+export const verticals: Vertical[] = [
   {
-    label: "T-Shirt",
-    name: "Wild Sparkles T-Shirt",
-    text: "Wear the adventure, with the Wild Sparkles key art printed on the front.",
-    image: merchTshirt,
-    alt: "Dark t-shirt printed with the Wild Sparkles key art",
-    color: "#ffc421",
-    outline: "#ff6a2b",
+    name: "Animation & Film",
+    tags: ["2D", "3D", "VFX", "Films", "OTT Series"],
+    text: "Story-first 2D and 3D animation, VFX, films and OTT series, made end to end in our studio.",
+    icon: "film",
+    from: "#2f7bff",
+    to: "#0d2b8f",
+    image: vFilm,
+    alt: "From sketch to screen: a pencil storyboard of a Silver Slate character comes to life as the 3D character on a glowing wireframe stage, beside a projector lighting up Wild Sparkles and a film strip of studio stills",
   },
   {
-    label: "Mug",
-    name: "Silver Slate Mug",
-    text: "A white mug with the Silver Slate logo, for your chai or coffee.",
-    image: merchMug,
-    alt: "White mug with the Silver Slate Animation logo",
-    color: "#0aa5ff",
-    outline: "#0b57c9",
+    name: "Kids & Education",
+    tags: ["Kids IP", "Rhymes", "Edutainment", "Learning"],
+    text: "Original kids IP, rhymes and edutainment that make learning feel like play.",
+    icon: "kids",
+    from: "#ffc421",
+    to: "#e86a0a",
+    image: vKids,
+    alt: "A sunny learning playground: a Silver Slate monkey swinging from a rainbow beside a chalkboard of ABC and 1 + 2 = 3, little Krishna playing his flute, a girl in pink, an open storybook and ABC blocks",
   },
   {
-    label: "Hoodie",
-    name: "Forest Friends Hoodie",
-    text: "A green hoodie with the Forest Friends badge on the chest.",
-    image: merchHoodie,
-    alt: "Green hoodie with a round Forest Friends fox badge",
-    color: "#9b2cf0",
-    outline: "#ff3d7f",
+    name: "AI Production",
+    tags: ["AI Films", "AI Ads", "AI Animation"],
+    text: "AI-powered films, ads and animation: faster pipelines, guided by human storytellers.",
+    icon: "ai",
+    from: "#8a5cff",
+    to: "#3a1ca8",
+    image: vAi,
+    alt: "Prompt to picture: a prompt for a Wild Sparkles jungle chase flows into a glowing AI chip, which renders an AI film, an AI ad and an AI animation from the studio, while a Silver Slate creator directs beside it",
+  },
+  {
+    name: "Advertising",
+    tags: ["Commercials", "Brand Films", "Campaigns"],
+    text: "Commercials, brand films and campaigns with characters people remember.",
+    icon: "ads",
+    from: "#ff7a3d",
+    to: "#c2301a",
+    image: vAds,
+    alt: "Campaign launch over the city at sunset: the studio’s Chai Street brand film on a lit billboard marked New, a commercial playing on a phone with 1.2M likes and 5M views, a megaphone, a Trending badge and a Silver Slate character in front",
+  },
+  {
+    name: "Creative Design",
+    tags: ["Branding", "Graphics", "Motion Design"],
+    text: "Branding, graphics and motion design that give a name its look and its movement.",
+    icon: "design",
+    from: "#ff4f93",
+    to: "#a3125a",
+    image: vDesign,
+    alt: "The designer’s canvas: the Silver Slate logo selected on an artboard with its brand palette and a type sample, a pen-tool curve, a motion timeline with keyframes and a bouncing-ball path, a brand card mock-up and a Silver Slate designer",
+  },
+  {
+    name: "IP & Licensing",
+    tags: ["Characters", "Toys", "Merchandise", "Distribution"],
+    text: "Our characters off the screen: toys, merchandise and licensing, like the Wild Sparkles collection.",
+    icon: "ip",
+    from: "#3b2bd9",
+    to: "#15123a",
+    image: wsMerch,
+    alt: "Wild Sparkles official merchandise: backpacks, t-shirt, hoodie, mug, bottle, cap, plush doll, notebook, pencil case, phone case, badges and cushion",
+  },
+  {
+    name: "Emerging Media & Interactive",
+    tags: ["AR", "VR", "Gaming", "3D Visualization", "Interactive"],
+    text: "AR, VR, games, 3D visualization and interactive experiences you can step into.",
+    icon: "xr",
+    from: "#14c9a4",
+    to: "#065a6b",
+    image: vXr,
+    alt: "Step into the story: a Silver Slate character in a VR headset before a glowing portal into the Forest Friends world, with a 3D wireframe cube, an AR tablet, a game controller and score display, and a Tap to Play button",
   },
 ];
 
@@ -313,8 +373,8 @@ export const awardGallery: {
     alt: "Certificate of nomination, India 5000 Best MSME Awards 2024, presented to Silver Slate Animation Pvt. Ltd.",
   },
   {
-    image: cert2023WomanLeader,
-    alt: "Woman Leaders Forum certificate of recognition, Woman Leader Award in Leadership, 2023",
+    image: cert2026IitPatna,
+    alt: "Certificate awarded to Mrs. Prinita Gautam for completing the AI-Powered Film & Reel Production program at IIT Patna, 6 December 2026, organised by World Technocon with E-Cell IIT Patna",
   },
 ];
 
@@ -389,6 +449,30 @@ export const testimonials: { title: string; quote: string; rating: number }[] =
       title: "Innovation & AI",
       quote:
         "An innovative team combining AI technology with creative storytelling.",
+      rating: 5,
+    },
+    {
+      title: "Characters With Heart",
+      quote:
+        "Our characters went from rough sketches to personalities our audience instantly loved.",
+      rating: 5,
+    },
+    {
+      title: "On Time, Every Time",
+      quote:
+        "Clear timelines, regular updates and every milestone delivered as promised.",
+      rating: 5,
+    },
+    {
+      title: "Stunning Visual Quality",
+      quote:
+        "Every frame was polished, from lighting and colour to smooth, expressive animation.",
+      rating: 5,
+    },
+    {
+      title: "Collaborative Process",
+      quote:
+        "They listened closely, welcomed our feedback and made the whole journey enjoyable.",
       rating: 5,
     },
   ];

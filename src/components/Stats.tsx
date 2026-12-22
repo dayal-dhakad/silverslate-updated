@@ -44,11 +44,11 @@ export function Testimonials() {
           </div>
           <p className="max-w-[360px] text-[length:clamp(14px,2svh,17px)] text-dim">{testimonialsIntro}</p>
         </div>
-        <div className="rail grid grid-cols-[repeat(3,1fr)] gap-5">
+        <div className="rail flex flex-wrap justify-center gap-5">
           {testimonials.map((t) => (
             <figure
               key={t.title}
-              className="reveal flex flex-col gap-[clamp(14px,3svh,28px)] rounded-[28px] border border-line bg-night-2 p-[clamp(20px,3.6svh,34px)] mob:rounded-[22px] hover:-translate-y-1.5 hover:border-white/30"
+              className="reveal flex basis-[calc((100%_-_40px)/3)] flex-col gap-[clamp(14px,3svh,28px)] min-[1200px]:basis-[calc((100%_-_60px)/4)] rounded-[28px] border border-line bg-night-2 p-[clamp(20px,3.6svh,34px)] mob:rounded-[22px] hover:-translate-y-1.5 hover:border-white/30"
             >
               <div className="flex items-center justify-between gap-4">
                 <Stars rating={t.rating} />

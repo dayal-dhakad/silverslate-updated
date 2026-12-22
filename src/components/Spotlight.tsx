@@ -8,7 +8,7 @@ import { SquadVideo } from "./SquadVideo";
 import { TrailerLink } from "./TrailerLink";
 
 export function Spotlight() {
-  const instagram = siteConfig.social.find((s) => s.label === "Instagram")?.href;
+  const instagram = siteConfig.wildSparklesInstagram;
 
   return (
     <section

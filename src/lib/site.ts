@@ -17,8 +17,8 @@ export const siteConfig = {
     templateId: "template_7bw008m" as string,
     publicKey: "Gk5QScCMSAiIKy3Cg" as string,
   },
-  /** WhatsApp number for product enquiries: country code + number, digits only. */
-  whatsapp: "919334990377",
+  /** WhatsApp number (+91 93982 20645) for enquiries: country code + number, digits only. */
+  whatsapp: "919398220645",
   /** Shown in the Contact section. */
   contact: {
     headOffice: [
@@ -32,7 +32,7 @@ export const siteConfig = {
       "Telangana 500081",
     ],
     phones: ["+91 93982 20645"],
-    emails: ["info@silverslate.in", "studio@silverslate.in"],
+    emails: ["studio@silverslate.in"],
   },
   locale: "en_IN",
   title: "Silver Slate Animation — Original Worlds, Unforgettable Characters",
@@ -55,18 +55,17 @@ export const siteConfig = {
   /** Wild Sparkles trailer on YouTube. */
   trailerUrl: "https://www.youtube.com/watch?v=HMwsvZOrtG0",
   trailerId: "HMwsvZOrtG0",
+  /** Wild Sparkles' own Instagram, linked from the Wild Sparkles section. */
+  wildSparklesInstagram: "https://www.instagram.com/wild__sparkles",
   /** Add the real profile URLs. Empty entries render as "#" and are left out of structured data. */
   social: [
-    { label: "Instagram", href: "https://www.instagram.com/dayal_dhakad/" },
+    { label: "Facebook", href: "https://www.facebook.com/share/1FhCdoKoW3/" },
+    { label: "Instagram", href: "https://www.instagram.com/silverslateanimations" },
+    { label: "YouTube", href: "https://www.youtube.com/@silverslateanimations" },
     {
-      label: "YouTube",
-      href: "https://www.youtube.com/@SilverSlateAnimations",
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/silver-slate-animation-pvt-ltd/",
     },
-    {
-      label: "Facebook",
-      href: "https://www.facebook.com/Silver-slate-animation-PvtLtd-102068538205146/",
-    },
-    { label: "LinkedIn", href: "" },
   ],
 } as const;
 

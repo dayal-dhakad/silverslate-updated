@@ -37,13 +37,13 @@ export function TrailerLink({ className, label, children }: { className?: string
           onClick={(e) => {
             if (e.target === e.currentTarget) close();
           }}
-          className="m-auto w-[min(1100px,92vw)] overflow-visible bg-transparent p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+          className="m-auto w-[min(1100px,92vw,calc((100dvh_-_96px)*16/9))] max-w-none bg-transparent p-0 text-white backdrop:bg-black/85 backdrop:backdrop-blur-sm"
         >
           <button
             type="button"
             onClick={close}
             aria-label="Close trailer"
-            className="absolute -top-12 right-0 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/10 text-2xl leading-none text-white hover:bg-white/20"
+            className="mb-3 ml-auto flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/10 text-2xl leading-none text-white hover:bg-white/20"
           >
             ×
           </button>

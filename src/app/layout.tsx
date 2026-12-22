@@ -30,6 +30,8 @@ export const metadata: Metadata = {
   creator: siteConfig.legalName,
   publisher: siteConfig.legalName,
   category: "entertainment",
+  /* Animated logo emblem (reel spins). Firefox animates it; other browsers show the first frame. */
+  icons: { icon: [{ url: "/favicon.gif?v=2", type: "image/gif", sizes: "32x32" }] },
   alternates: { canonical: "/" },
   formatDetection: { telephone: false, address: false, email: false },
   openGraph: {
