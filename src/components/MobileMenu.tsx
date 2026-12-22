@@ -90,7 +90,7 @@ export function MobileMenu() {
             data-open={open}
             className="group/menu fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-night bg-[radial-gradient(70%_50%_at_90%_0%,rgba(108,75,255,.35),transparent_70%),radial-gradient(60%_40%_at_0%_100%,rgba(34,227,161,.16),transparent_70%)] invisible opacity-0 [transition:opacity_.4s_var(--ease-out-soft),visibility_0s_.4s] data-[open=true]:visible data-[open=true]:opacity-100 data-[open=true]:[transition:opacity_.4s_var(--ease-out-soft),visibility_0s]"
           >
-            <div className="wrap flex w-full items-center justify-between gap-6 py-[18px]">
+            <div className="wrap flex w-full shrink-0 items-center justify-between gap-6 py-[18px]">
               <Logo label="Silver Slate Animation home" onClick={close} />
               <button
                 ref={closeRef}
@@ -106,8 +106,8 @@ export function MobileMenu() {
               </button>
             </div>
 
-            <nav aria-label="Mobile" className="wrap flex w-full flex-1 flex-col justify-center py-10">
-              <span className="eyebrow mb-6">Menu</span>
+            <nav aria-label="Mobile" className="wrap flex w-full flex-1 flex-col justify-center py-[clamp(8px,3svh,40px)]">
+              <span className="eyebrow mb-[clamp(8px,2.4svh,24px)]">Menu</span>
               <ul>
                 {navLinks.map((l, i) => (
                   <li
@@ -118,12 +118,12 @@ export function MobileMenu() {
                     <a
                       href={l.href}
                       onClick={close}
-                      className="group/link flex items-center justify-between py-[18px] font-display text-[length:clamp(34px,8vw,56px)] leading-none font-extrabold tracking-[-.025em] transition-colors duration-200 hover:text-emerald"
+                      className="group/link flex items-center justify-between py-[clamp(7px,1.7svh,16px)] font-display text-[length:clamp(20px,min(6.4vw,4.4svh),44px)] leading-none font-extrabold tracking-[-.025em] transition-colors duration-200 hover:text-emerald"
                     >
                       {l.label}
                       <span
                         aria-hidden="true"
-                        className="text-[22px] text-dim transition-[translate,color] duration-300 group-hover/link:translate-x-1 group-hover/link:text-emerald"
+                        className="text-[18px] text-dim transition-[translate,color] duration-300 group-hover/link:translate-x-1 group-hover/link:text-emerald"
                       >
                         →
                       </span>
@@ -135,7 +135,7 @@ export function MobileMenu() {
 
             <div
               style={{ transitionDelay: open ? `${120 + navLinks.length * 60}ms` : "0ms" }}
-              className="wrap flex w-full translate-y-6 flex-wrap items-center justify-between gap-5 pb-10 opacity-0 transition-[opacity,translate] duration-700 ease-out-soft group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100"
+              className="wrap flex w-full translate-y-6 flex-wrap items-center justify-between gap-5 shrink-0 pb-[clamp(16px,4svh,40px)] opacity-0 transition-[opacity,translate] duration-700 ease-out-soft group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100"
             >
               <a href="#contact" onClick={close} className="btn btn-primary">
                 Start a project

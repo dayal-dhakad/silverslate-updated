@@ -10,7 +10,7 @@ export function Logo({ label, onClick }: { label?: string; onClick?: () => void 
         alt={label ? "" : "Silver Slate Animation Pvt. Ltd. — Imagine create entertain"}
         priority
         unoptimized
-        className="h-[68px] w-auto mob:h-[52px]"
+        className="h-[68px] w-auto mob:h-[60px]"
       />
     </a>
   );
