@@ -260,7 +260,7 @@ export const verticals: Vertical[] = [
     from: "#2f7bff",
     to: "#0d2b8f",
     image: vFilm,
-    alt: "From sketch to screen: a pencil storyboard of a Silver Slate character comes to life as the 3D character on a glowing wireframe stage, beside a projector lighting up Wild Sparkles and a film strip of studio stills",
+    alt: "An animated fox in a yellow hoodie runs across a 3D animation workspace with motion paths, a keyframe timeline, expression sheets and a grey rig model, above a lit miniature set of stone ruins with studio lights and a camera",
   },
   {
     name: "Kids & Education",
@@ -270,7 +270,7 @@ export const verticals: Vertical[] = [
     from: "#ffc421",
     to: "#e86a0a",
     image: vKids,
-    alt: "A sunny learning playground: a Silver Slate monkey swinging from a rainbow beside a chalkboard of ABC and 1 + 2 = 3, little Krishna playing his flute, a girl in pink, an open storybook and ABC blocks",
+    alt: "3D Kids Learning Song, ABC, 123 & more: smiling cartoon children, a dolphin, a turtle, a strawberry and letter blocks under a rainbow and a sun in sunglasses",
   },
   {
     name: "AI Production",
@@ -280,7 +280,7 @@ export const verticals: Vertical[] = [
     from: "#8a5cff",
     to: "#3a1ca8",
     image: vAi,
-    alt: "Prompt to picture: a prompt for a Wild Sparkles jungle chase flows into a glowing AI chip, which renders an AI film, an AI ad and an AI animation from the studio, while a Silver Slate creator directs beside it",
+    alt: "A virtual production stage: a crew films an actor walking through a futuristic city at sunset shown on a wall of LED screens",
   },
   {
     name: "Advertising",
@@ -290,7 +290,7 @@ export const verticals: Vertical[] = [
     from: "#ff7a3d",
     to: "#c2301a",
     image: vAds,
-    alt: "Campaign launch over the city at sunset: the studio’s Chai Street brand film on a lit billboard marked New, a commercial playing on a phone with 1.2M likes and 5M views, a megaphone, a Trending badge and a Silver Slate character in front",
+    alt: "A product shoot for a gold skincare serum: the bottle on a table beside a phone showing the finished ad, with softbox lights and a camera on a tripod",
   },
   {
     name: "Creative Design",
@@ -300,7 +300,7 @@ export const verticals: Vertical[] = [
     from: "#ff4f93",
     to: "#a3125a",
     image: vDesign,
-    alt: "The designer’s canvas: the Silver Slate logo selected on an artboard with its brand palette and a type sample, a pen-tool curve, a motion timeline with keyframes and a bouncing-ball path, a brand card mock-up and a Silver Slate designer",
+    alt: "A dark design studio desk with three monitors showing Silver Slate and Wild Sparkles brand artwork, a colour swatch book, a pen tablet and a desk lamp",
   },
   {
     name: "IP & Licensing",
@@ -320,7 +320,7 @@ export const verticals: Vertical[] = [
     from: "#14c9a4",
     to: "#065a6b",
     image: vXr,
-    alt: "Step into the story: a Silver Slate character in a VR headset before a glowing portal into the Forest Friends world, with a 3D wireframe cube, an AR tablet, a game controller and score display, and a Tap to Play button",
+    alt: "A woman in a VR headset holding controllers, between a fantasy world of castles, dragons and floating islands and a neon sci-fi city with a mech, starships and holographic game menus",
   },
 ];
 
